@@ -5,7 +5,7 @@ Mức AI: AI-0 khi viết test cốt lõi, chạy cho đỏ, đọc diff và com
 Repo này dựng sẵn cho Bài 8 bằng `starter/setup-after-task3.js`: ba vòng Test 1 đến Task 3 là bản mẫu của người soạn (mã ở commit Task do người soạn viết thay agent). Bài 8 chỉ điền mục 4.
 
 - Họ tên: Quang Nhat
-- Lớp: (điền lớp của bạn trước khi nộp)
+- Lớp: HCM-KS24-CNTT1
 - Antigravity IDE (bản, nếu xem được ở mục giới thiệu của IDE; không thấy thì ghi "không thấy"): không dùng ở ba vòng dựng sẵn
 - Mô hình agent đang chọn trong ô nhập của agent: không dùng ở ba vòng dựng sẵn
 
