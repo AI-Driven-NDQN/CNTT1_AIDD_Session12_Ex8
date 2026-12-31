@@ -4,8 +4,8 @@ Mức AI: AI-0 khi viết test cốt lõi, chạy cho đỏ, đọc diff và com
 
 Repo này dựng sẵn cho Bài 8 bằng `starter/setup-after-task3.js`: ba vòng Test 1 đến Task 3 là bản mẫu của người soạn (mã ở commit Task do người soạn viết thay agent). Bài 8 chỉ điền mục 4.
 
-- Họ tên: ...
-- Lớp: ...
+- Họ tên: Quang Nhat
+- Lớp: (điền lớp của bạn trước khi nộp)
 - Antigravity IDE (bản, nếu xem được ở mục giới thiệu của IDE; không thấy thì ghi "không thấy"): không dùng ở ba vòng dựng sẵn
 - Mô hình agent đang chọn trong ô nhập của agent: không dùng ở ba vòng dựng sẵn
 
@@ -54,4 +54,18 @@ Repo này dựng sẵn cho Bài 8 bằng `starter/setup-after-task3.js`: ba vòn
 
 | Tên test biên | Tiêu chí hoặc câu của spec | Bản sai cố ý bắt được (chép từ `node ../check.mjs advanced todo-api`) |
 |---|---|---|
-| ... | ... | ... |
+| `edge parseTaskFilter: due_to là ngày không có thật hoặc sai định dạng trả lỗi (tiêu chí 15)` | Tiêu chí 15 | ngày chỉ kiểm dạng YYYY-MM-DD, nhận cả ngày không có thật; chỉ kiểm ngày của due_from, bỏ qua due_to |
+| `edge parseTaskFilter: tham số lọc due_from, due_to, done rỗng trả lỗi (tiêu chí 17)` | Tiêu chí 17 | done=maybe không báo lỗi; chỉ kiểm ngày của due_from, bỏ qua due_to |
+| `edge parseTaskFilter: assignee_id bằng 0, số âm hoặc số thập phân trả lỗi (tiêu chí 14)` | Tiêu chí 14 | assignee_id nhận số 0 |
+| `edge parseTaskFilter: khoảng hạn một ngày due_from bằng due_to là hợp lệ (tiêu chí 11, 16)` | Tiêu chí 11, 16 | khoảng hạn một ngày (due_from bằng due_to) bị coi là ngược |
+| `edge filterTasks: khoảng hạn một ngày chỉ giữ việc đúng ngày đó (tiêu chí 11, 16)` | Tiêu chí 11, 16 | khoảng hạn một ngày (due_from bằng due_to) bị coi là ngược; nhiều bộ lọc chỉ cần thỏa một; lọc theo hạn giữ cả việc chưa có hạn và 2 bản khác |
+| `edge filterTasks: chỉ có due_from vẫn bỏ việc chưa có hạn (tiêu chí 11, 12)` | Tiêu chí 11, 12 | nhiều bộ lọc chỉ cần thỏa một; lọc theo hạn giữ cả việc chưa có hạn; due_from không tính ngày đầu |
+| `edge filterTasks: assignee_id không có trong nhóm trả mảng rỗng (tiêu chí 13)` | Tiêu chí 13 | assignee_id không có trong nhóm báo lỗi thay vì trả mảng rỗng; nhiều bộ lọc chỉ cần thỏa một |
+| `edge filterTasks: lọc chỉ theo assignee_id hoặc done=true (tiêu chí 8, 9)` | Tiêu chí 8, 9 | nhiều bộ lọc chỉ cần thỏa một |
+| `edge filterTasks: ô tìm chỉ có dấu cách coi như rỗng, trả đủ sáu việc (tiêu chí 5, 6)` | Tiêu chí 5, 6 | không bỏ khoảng trắng nào (ô tìm chỉ có dấu cách không còn là rỗng); nhiều bộ lọc chỉ cần thỏa một |
+| `edge filterTasks: ô tìm có hoa thường và khoảng trắng thừa đầu, cuối, giữa (tiêu chí 2, 5)` | Tiêu chí 2, 5 | chỉ bỏ khoảng trắng đầu cuối, không gộp khoảng trắng giữa; không bỏ khoảng trắng nào (ô tìm chỉ có dấu cách không còn là rỗng); nhiều bộ lọc chỉ cần thỏa một và 1 bản khác |
+| `edge filterTasks: chữ đ trong ô tìm khớp với Đ và d trong tên việc (tiêu chí 4)` | Tiêu chí 4 | không đổi đ thành d; nhiều bộ lọc chỉ cần thỏa một; tìm trong tên việc không bỏ dấu |
+| `edge foldText: chữ đ thường, chữ Đ hoa, null và số (tiêu chí 4, 6)` | Tiêu chí 4, 6 | không đổi đ thành d; không bỏ dấu tiếng Việt |
+| `edge filterTasks: danh sách rỗng và tham số q rỗng kèm bộ lọc khác (tiêu chí 6, 7)` | Tiêu chí 6, 7 | nhiều bộ lọc chỉ cần thỏa một |
+
+Tổng kết từ `node ../check.mjs advanced todo-api`: 18/18 bản sai cố ý đã bị bắt (test cốt lõi bắt 14; chỉ test biên bắt 4: `assignee_id nhận số 0`; `assignee_id không có trong nhóm báo lỗi thay vì trả mảng rỗng`; `chỉ kiểm ngày của due_from, bỏ qua due_to`; `khoảng hạn một ngày (due_from bằng due_to) bị coi là ngược`; chưa test nào bắt: 0).
